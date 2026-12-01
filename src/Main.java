@@ -1757,6 +1757,15 @@ public class Main {
         assertFalse(isPalindrome("123"));
     }
 
+    public int hammingWeight(int n) {
+        String binary = Integer.toBinaryString(n);
+        int res = 0;
+        for(char c : binary.toCharArray()){
+            if(c == '1') res++;
+        }
+        return res;
+    }
+
     public static void main(String[] args) {
 
         System.out.println(isPalindrome("123"));
