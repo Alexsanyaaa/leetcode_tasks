@@ -1,8 +1,6 @@
 import org.testng.annotations.Test;
 
-import javax.swing.*;
 import java.util.*;
-import java.util.stream.*;
 
 import static org.testng.AssertJUnit.*;
 
@@ -1528,18 +1526,18 @@ public class Main {
         return 0;
     }
 
-    public int[] twoSum(int[] nums, int target) {
-        HashMap<Integer, Integer> set = new HashMap<>();
-        int[] res = new int[2];
-        for (int i = 0; i < nums.length; i++) {
-
-            if (set.containsKey(target - nums[i]) && set.get(target - nums[i]) != i) {
-                res[0] = set.get(target - nums[i]);
-                res[1] = i;
-            } else set.put(nums[i], i);
-        }
-        return res;
-    }
+//    public int[] twoSum(int[] nums, int target) {
+//        HashMap<Integer, Integer> set = new HashMap<>();
+//        int[] res = new int[2];
+//        for (int i = 0; i < nums.length; i++) {
+//
+//            if (set.containsKey(target - nums[i]) && set.get(target - nums[i]) != i) {
+//                res[0] = set.get(target - nums[i]);
+//                res[1] = i;
+//            } else set.put(nums[i], i);
+//        }
+//        return res;
+//    }
 
     public int[] topKFrequent(int[] nums, int k) {
         HashMap<Integer, Integer> frequency = new HashMap<>();
@@ -1758,20 +1756,54 @@ public class Main {
     }
 
     public int hammingWeight(int n) {
-        String binary = Integer.toBinaryString(n);
-        int res = 0;
-        for(char c : binary.toCharArray()){
-            if(c == '1') res++;
+        int cnt = 0;
+        while (n != 0) {
+            n = n & (n - 1);
+            cnt++;
+        }
+        return cnt;
+    }
+
+    public int[] countBits(int n) {
+        int[] res = new int[n +1];
+        for(int i = 0; i <= n; i++){
+            res[i] = hammingWeight(i);
         }
         return res;
     }
 
-    public static void main(String[] args) {
+    public static Optional<User> repositoryNotNull(String email){
+        User res = new User(1L, email);
+        return Optional.of(res);
+    }
+    public static Optional<User> repositoryNull(String str){
+        User res = null;
+        return Optional.ofNullable(res);
+    }
 
-        System.out.println(isPalindrome("123"));
-        System.out.println(isPalindrome("121"));
-        System.out.println(isPalindrome("aaa"));
-        System.out.println(isPalindrome("aas"));
-        System.out.println(isPalindrome(""));
+
+    public int[] twoSum(int[] nums, int target) {
+        int left = 0;
+        int right = nums.length - 1;
+        while(left <= right){
+            if(nums[left] + nums[right] > target){
+                right--;
+            }
+            else if(nums[left] + nums[right] < target){
+                left++;
+            } else return new int[] {left + 1, right + 1} ;
+        }
+        return new int[2];
+    }
+
+    public static void main(String[] args) {
+        Optional<String> optionalS = repositoryNotNull("123").map(User::getEmail);
+        System.out.println(optionalS);
+
+        Optional<String> optionalS2 = repositoryNotNull("").map(User::getEmail);
+        System.out.println(optionalS2);
+
+        Optional<String> optionalS3 = repositoryNull(null).map(User::getEmail);
+        System.out.println(optionalS3);
     }
 }
