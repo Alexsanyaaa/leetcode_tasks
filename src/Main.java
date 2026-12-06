@@ -1796,6 +1796,16 @@ public class Main {
         return new int[2];
     }
 
+    public int maxDepth(TreeNode root) {
+        if (root == null) {
+            return 0;
+        }
+        int leftDepth = maxDepth(root.left);
+        int rightDepth = maxDepth(root.right);
+
+        return Math.max(leftDepth, rightDepth) + 1;
+    }
+
     public static void main(String[] args) {
         Optional<String> optionalS = repositoryNotNull("123").map(User::getEmail);
         System.out.println(optionalS);
