@@ -1798,13 +1798,26 @@ public class Main {
         return new int[2];
     }
 
-    public int maxDepth(TreeNode root) {
+    public static int maxDepth(TreeNode root) {
         if (root == null) {
             return 0;
         }
         int leftDepth = maxDepth(root.left);
         int rightDepth = maxDepth(root.right);
 
+        return Math.max(leftDepth, rightDepth) + 1;
+    }
+    public static int max = 0;
+
+    public int diameterOfBinaryTree(TreeNode root) {
+        if (root == null) {
+            return 0;
+        }
+        int leftDepth = diameterOfBinaryTree(root.left);
+        int rightDepth = diameterOfBinaryTree(root.right);
+
+        int diametr = leftDepth + rightDepth;
+        if(diametr > max) max =diametr;
         return Math.max(leftDepth, rightDepth) + 1;
     }
 
