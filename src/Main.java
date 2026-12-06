@@ -1,6 +1,8 @@
 import org.testng.annotations.Test;
 
 import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import static org.testng.AssertJUnit.*;
 
@@ -1806,14 +1808,13 @@ public class Main {
         return Math.max(leftDepth, rightDepth) + 1;
     }
 
+    public static Map<String, Long> fromStringToMap(List<String> list){
+        Map<String, Long> map = list.stream().collect(Collectors.groupingBy(s -> s, Collectors.counting()));
+        return map;
+    }
+
     public static void main(String[] args) {
-        Optional<String> optionalS = repositoryNotNull("123").map(User::getEmail);
-        System.out.println(optionalS);
-
-        Optional<String> optionalS2 = repositoryNotNull("").map(User::getEmail);
-        System.out.println(optionalS2);
-
-        Optional<String> optionalS3 = repositoryNull(null).map(User::getEmail);
-        System.out.println(optionalS3);
+        List<String> orders = List.of("PAID", "PAID", "NEW");
+        System.out.println(fromStringToMap(orders));
     }
 }
