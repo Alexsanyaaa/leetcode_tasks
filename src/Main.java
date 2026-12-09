@@ -1807,6 +1807,21 @@ public class Main {
 
         return Math.max(leftDepth, rightDepth) + 1;
     }
+
+    public static int checkHeight(TreeNode root){
+        if(root == null) return 0;
+
+        int leftHeight = checkHeight(root.left);
+        int rightHeight = checkHeight(root.right);
+
+        if(Math.abs(leftHeight - rightHeight) > 1 || rightHeight == -1 || leftHeight == -1) return -1;
+        return Math.max(leftHeight, rightHeight) + 1;
+
+    }
+    public boolean isBalanced(TreeNode root) {
+        return checkHeight(root) != -1;
+    }
+
     public static int max = 0;
 
     public int diameterOfBinaryTree(TreeNode root) {
@@ -1824,6 +1839,32 @@ public class Main {
     public static Map<String, Long> fromStringToMap(List<String> list){
         Map<String, Long> map = list.stream().collect(Collectors.groupingBy(s -> s, Collectors.counting()));
         return map;
+    }
+
+    public static boolean isEqualsTree(TreeNode root, TreeNode subRoot) {
+        if (root == null && subRoot == null) return true;
+
+        if (root == null ^ subRoot == null || root.val != subRoot.val) return false;
+
+        return isEqualsTree(root.left, subRoot.left) && isEqualsTree(root.right, subRoot.right);
+    }
+
+    public boolean isSubtree(TreeNode root, TreeNode subRoot) {
+        if (root == null) return false;
+        boolean res = false;
+        while (!res){
+
+        }
+        if(root.val == subRoot.val) {
+            res = isEqualsTree(root, subRoot);
+        }
+        if(res) return true;
+
+        res = isSubtree(root.left, subRoot);
+        if(res) return true;
+        res = isSubtree(root.right, subRoot);
+
+        return res;
     }
 
     public static void main(String[] args) {
