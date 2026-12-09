@@ -1866,9 +1866,23 @@ public class Main {
 
         return res;
     }
+    public static int lastStoneWeight(int[] stones) {
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
+        for(int stone : stones){
+            minHeap.add(stone);
+        }
 
+        while (!minHeap.isEmpty()){
+            int stone1 = minHeap.poll();
+            if(minHeap.isEmpty()) return stone1;
+            int stone2 = minHeap.poll();
+
+            if(stone1 == stone2) continue;
+            else minHeap.add(Math.abs(stone1 - stone2));
+        }
+        return 0;
+    }
     public static void main(String[] args) {
-        List<String> orders = List.of("PAID", "PAID", "NEW");
-        System.out.println(fromStringToMap(orders));
+        lastStoneWeight(new int[] {2,7,4,1,8,1});
     }
 }
